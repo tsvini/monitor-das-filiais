@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { temperaturaNaTela } from '../dados/regras';
+import { temperaturaNaTela } from '../../dados/regras';
 
 test('o empate arredonda pra longe do zero', () => {
   expect(temperaturaNaTela(-2.5)).toBe('-3°');

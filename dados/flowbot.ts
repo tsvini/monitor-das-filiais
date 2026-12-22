@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test';
 import { CLIMAS, type Clima, type FilialId } from './filiais';
-import { NOME_DO_CLIMA } from './regras';
+import { NOME_DO_CLIMA, temperaturaNaTela } from './regras';
 
 export const API_DO_FLOWBOT = 'https://flowdesk-clima.tsvini111.workers.dev/v1/resumo';
 
@@ -8,7 +8,7 @@ export interface ResumoDoFlowBot {
   filial: FilialId;
   texto: string;
   gerado_em: string;
-  baseado_em: { temperature_2m: number; weather_code: number };
+  baseado_em: { temperature_2m: number; weather_code: number; observacao?: string };
   origem: 'ao-vivo' | 'gravado';
 }
 
@@ -50,4 +50,63 @@ export async function derrubarOFlowBot(page: Page, falha: FalhaDoFlowBot): Promi
         return route.continue();
     }
   });
+}
+
+export const API_DO_CHAT = 'https://flowdesk-clima.tsvini111.workers.dev/v1/pergunta';
+
+export interface DadosDaFilial {
+  filial: FilialId;
+  nome: string;
+  temperature_2m: number;
+  weather_code: number;
+  hoje: {
+    temperature_2m_max: number | null;
+    temperature_2m_min: number | null;
+    weather_code: number | null;
+    precipitation_sum: number | null;
+  };
+}
+
+export interface RespostaDoChat {
+  pergunta: string;
+  resposta: string;
+  gerado_em: string;
+  baseado_em: { filiais: DadosDaFilial[] };
+  origem: 'ao-vivo';
+  versao: 'corrigida' | 'bug';
+}
+
+// o resumo da TV traz os dados de uma filial só. Assim ele passa pela mesma conferência das respostas do chat
+export function comoDadosDaFilial(resumo: ResumoDoFlowBot, nome: string): DadosDaFilial {
+  return {
+    filial: resumo.filial,
+    nome,
+    temperature_2m: resumo.baseado_em.temperature_2m,
+    weather_code: resumo.baseado_em.weather_code,
+    hoje: { temperature_2m_max: null, temperature_2m_min: null, weather_code: null, precipitation_sum: null },
+  };
+}
+
+export function dadosDe(resposta: RespostaDoChat, id: FilialId): DadosDaFilial {
+  const dados = resposta.baseado_em.filiais.find((filial) => filial.filial === id);
+  if (!dados) {
+    throw new Error(`A resposta não trouxe os dados de ${id}`);
+  }
+  return dados;
+}
+
+// a chuva do jeito que o FlowBot recebe: uma casa decimal, com vírgula (4,8 mm)
+export function chuvaNaTela(valor: number): string {
+  return `${String(Math.round(valor * 10) / 10).replace('.', ',')} mm`;
+}
+
+export function chuvasCitadas(texto: string): string[] {
+  return texto.match(/\d+(,\d+)? mm/g) ?? [];
+}
+
+// tudo o que uma resposta sobre a filial pode citar: a temperatura de agora, a máxima, a mínima e a chuva de hoje
+export function numerosCertos(dados: DadosDaFilial): string[] {
+  const { temperature_2m_max: maxima, temperature_2m_min: minima, precipitation_sum: chuva } = dados.hoje;
+  const temperaturas = [dados.temperature_2m, maxima, minima].filter((valor) => valor !== null).map(temperaturaNaTela);
+  return chuva === null ? temperaturas : [...temperaturas, chuvaNaTela(chuva)];
 }

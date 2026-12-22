@@ -7,12 +7,16 @@ export class ClimaPage {
   readonly fonte: Locator;
   readonly avisoDaApi: Locator;
   readonly mapa: Locator;
+  readonly menu: Locator;
+  readonly tabelaDosDias: Locator;
 
   constructor(private readonly page: Page) {
     this.pins = page.getByTestId(/^filial-/);
     this.fonte = page.getByTestId('fonte-dados');
     this.avisoDaApi = page.getByTestId('aviso-api');
     this.mapa = page.getByTestId('mapa');
+    this.menu = page.getByTestId('menu');
+    this.tabelaDosDias = page.getByTestId('tabela-dos-dias');
   }
 
   async abrir(endereco = ''): Promise<ClimaAtual[]> {

@@ -4,7 +4,7 @@ import { FILIAIS } from '../dados/filiais';
 import { climaDoCodigo, NOME_DO_CLIMA, temperaturaNaTela } from '../dados/regras';
 
 for (const filial of FILIAIS) {
-  test(`${filial.nome}: tela igual à API`, async ({ clima, sala }) => {
+  test(`${filial.nome}: tela igual à API`, { tag: '@monitor' }, async ({ clima, sala }) => {
     const dados = await clima.abrir();
     const agora = climaDaFilial(dados, filial.id).current;
     const esperado = temperaturaNaTela(agora.temperature_2m);

@@ -1,7 +1,7 @@
-import { test, expect } from '../fixtures';
-import { buscarJson, comoListaDeClimaAtual, ehClimaAtual, paramsDoClimaDeAgora, paramsDosDias } from '../dados/api';
-import { FILIAIS } from '../dados/filiais';
-import { CLIMA_POR_CODIGO } from '../dados/regras';
+import { test, expect } from '../../fixtures';
+import { buscarJson, comoListaDeClimaAtual, ehClimaAtual, paramsDoClimaDeAgora, paramsDosDias } from '../../dados/api';
+import { FILIAIS } from '../../dados/filiais';
+import { CLIMA_POR_CODIGO } from '../../dados/regras';
 
 const CODIGOS_OFICIAIS = Object.keys(CLIMA_POR_CODIGO).map(Number);
 
@@ -13,7 +13,7 @@ test('a verificação recusa uma resposta sem o vento', () => {
   expect(ehClimaAtual(semVento)).toBe(false);
 });
 
-test('contrato do clima de agora: os campos e os valores que a tela usa', async ({ request }) => {
+test('contrato do clima de agora: os campos e os valores que a tela usa', { tag: '@monitor' }, async ({ request }) => {
   const dados = await buscarJson<unknown>(request, paramsDoClimaDeAgora());
   expect(dados).toMatchObject(
     Array(FILIAIS.length).fill({
@@ -34,7 +34,7 @@ test('contrato do clima de agora: os campos e os valores que a tela usa', async 
   }
 });
 
-test('contrato dos dias: 6 dias em cada lista, todos preenchidos', async ({ request }) => {
+test('contrato dos dias: 6 dias em cada lista, todos preenchidos', { tag: '@monitor' }, async ({ request }) => {
   const dados = await buscarJson<unknown>(request, paramsDosDias());
   const seisNumeros = Array(6).fill(expect.any(Number));
   expect(dados).toMatchObject(

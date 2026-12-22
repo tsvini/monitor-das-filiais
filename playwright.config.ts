@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
+import { ARQUIVO_DA_SESSAO } from './dados/gerente';
 import { type OpcoesDoTeste } from './fixtures';
+
+const LINUX_DO_CI = !!process.env.CI && process.platform === 'linux';
 
 /**
  * Read environment variables from file.
@@ -27,7 +30,7 @@ export default defineConfig<OpcoesDoTeste>({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://tsvini.github.io/flowdesk/lab/?corrigido=arredonda,sem-conexao',
+    baseURL: 'https://tsvini.github.io/flowdesk/lab/?corrigido=arredonda,sem-conexao,contraste,nome-falado',
     testIdAttribute: 'data-test',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
@@ -37,16 +40,37 @@ export default defineConfig<OpcoesDoTeste>({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      testIgnore: 'foto.spec.ts',
+      // os testes que não abrem navegador: a API, as regras e o caderno do FlowBot
+      name: 'sem-navegador',
+      testMatch: 'sem-navegador/**',
+    },
+    {
+      name: 'tela',
+      testIgnore: ['sem-navegador/**', 'gerente/**', 'foto.spec.ts'],
       use: { ...devices['Desktop Chrome'] },
     },
     {
-      // as fotos valem no Linux da imagem oficial do Playwright, a mesma do GitHub Actions
-      name: 'fotos',
-      testMatch: 'foto.spec.ts',
-      use: { ...devices['Desktop Chrome'] },
+      // entra como gerente uma vez e guarda a sessão pros testes da pasta gerente
+      name: 'login',
+      testMatch: 'login.setup.ts',
     },
+    {
+      name: 'gerente',
+      testMatch: 'gerente/**',
+      dependencies: ['login'],
+      use: { ...devices['Desktop Chrome'], storageState: ARQUIVO_DA_SESSAO },
+    },
+    // as fotos valem no Linux da imagem oficial do Playwright, a mesma do GitHub Actions.
+    // No seu PC (Windows ou Mac) a fonte é desenhada diferente, então esse projeto nem aparece
+    ...(LINUX_DO_CI
+      ? [
+          {
+            name: 'fotos',
+            testMatch: 'foto.spec.ts',
+            use: { ...devices['Desktop Chrome'] },
+          },
+      ]
+      : []),
     {
       name: 'dia-gravado',
       testMatch: ['oito-filiais.spec.ts', 'mapa.spec.ts', 'tela-api.spec.ts'],
