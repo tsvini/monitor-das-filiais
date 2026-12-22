@@ -30,7 +30,9 @@ export default defineConfig<OpcoesDoTeste>({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: process.env.BASE_URL ?? 'https://tsvini.github.io/flowdesk/lab/?corrigido=arredonda,sem-conexao,contraste,nome-falado',
+    // no GitHub, uma variável que não foi criada chega como texto vazio, e não undefined:
+    // por isso o ||, e não o ??
+    baseURL: process.env.BASE_URL || 'https://tsvini.github.io/flowdesk/lab/?corrigido=arredonda,sem-conexao,contraste,nome-falado',
     testIdAttribute: 'data-test',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
