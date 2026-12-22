@@ -38,6 +38,13 @@ export default defineConfig<OpcoesDoTeste>({
   projects: [
     {
       name: 'chromium',
+      testIgnore: 'foto.spec.ts',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      // as fotos valem no Linux da imagem oficial do Playwright, a mesma do GitHub Actions
+      name: 'fotos',
+      testMatch: 'foto.spec.ts',
       use: { ...devices['Desktop Chrome'] },
     },
     {
