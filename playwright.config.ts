@@ -30,7 +30,7 @@ export default defineConfig<OpcoesDoTeste>({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://tsvini.github.io/flowdesk/lab/?corrigido=arredonda,sem-conexao,contraste,nome-falado',
+    baseURL: process.env.BASE_URL ?? 'https://tsvini.github.io/flowdesk/lab/?corrigido=arredonda,sem-conexao,contraste,nome-falado',
     testIdAttribute: 'data-test',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
