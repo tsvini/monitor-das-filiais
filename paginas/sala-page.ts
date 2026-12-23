@@ -21,7 +21,7 @@ export class SalaPage {
     this.ajustarCena = page.getByTestId('ajustar-cena');
     this.ajustes = page.getByRole('group');
     this.cidade = page.getByTestId('sala-cidade');
-    this.clima = page.getByTestId('sala-clima');
+    this.clima = page.getByTestId('sala-condicao');
     this.resumoDoFlowBot = page.getByTestId('flowbot-resumo');
     this.horaDoResumo = page.getByTestId('flowbot-hora');
     this.idadeDoResumo = page.getByTestId('flowbot-idade');
