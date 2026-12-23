@@ -23,6 +23,9 @@ export default defineConfig<OpcoesDoTeste>({
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
+  // no CI, teste que só passou na segunda tentativa também conta como falha:
+  // o retry diminui o estrago, não conserta a causa
+  failOnFlakyTests: !!process.env.CI,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
