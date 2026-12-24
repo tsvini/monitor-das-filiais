@@ -10,6 +10,20 @@
       "tools": [
         "*"
       ]
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--headless",
+        "--isolated",
+        "--browser",
+        "chromium"
+      ],
+      "tools": [
+        "*"
+      ]
     }
   }
 }
