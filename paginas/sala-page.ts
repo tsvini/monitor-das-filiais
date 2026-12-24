@@ -14,6 +14,7 @@ export class SalaPage {
   readonly voltar: Locator;
   readonly selo: Locator;
   readonly observacaoDoGerente: Locator;
+  readonly verHoje: Locator;
 
   constructor(page: Page) {
     this.cena = page.getByTestId('sala');
@@ -29,5 +30,6 @@ export class SalaPage {
     this.voltar = page.getByTestId('voltar-mapa');
     this.selo = page.getByTestId('sala-selo');
     this.observacaoDoGerente = page.getByTestId('observacao-do-gerente');
+    this.verHoje = page.getByRole('button', { name: 'Ver hoje' });
   }
 }

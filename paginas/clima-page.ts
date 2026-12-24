@@ -9,6 +9,9 @@ export class ClimaPage {
   readonly mapa: Locator;
   readonly menu: Locator;
   readonly tabelaDosDias: Locator;
+  readonly chuvaAgora: Locator;
+  readonly maisQuente: Locator;
+  readonly maisFrio: Locator;
 
   constructor(private readonly page: Page) {
     this.pins = page.getByTestId(/^filial-/);
@@ -17,6 +20,9 @@ export class ClimaPage {
     this.mapa = page.getByTestId('mapa');
     this.menu = page.getByTestId('menu');
     this.tabelaDosDias = page.getByTestId('tabela-dos-dias');
+    this.chuvaAgora = page.getByTestId('resumo-chuva');
+    this.maisQuente = page.getByTestId('resumo-quente');
+    this.maisFrio = page.getByTestId('resumo-frio');
   }
 
   async abrir(endereco = ''): Promise<ClimaAtual[]> {
