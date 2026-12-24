@@ -26,6 +26,11 @@ Projeto de testes em Playwright com TypeScript. A tela testada é o /lab do Flow
 - O ponto de partida é o `tests/seed.spec.ts`, sempre no projeto `tela`.
 - Os planos ficam em `specs/`.
 
+## Fora do alcance
+- Não abre a pasta `playwright/.auth`.
+- Não roda o projeto `gerente`.
+- Não pede senha nem token.
+
 ## Antes de entregar
 - Roda `npm run check` e o teste novo com `npx playwright test <arquivo> --project=tela`.
 - Só mexe nos arquivos que o pedido precisa.
